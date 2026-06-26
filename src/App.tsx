@@ -75,7 +75,7 @@ export default function App() {
     name: "",
     email: "",
     age: "",
-    gender: '',
+    gender: "Male",
     state: "",
     district: "",
     annualIncome:"",
@@ -1268,45 +1268,7 @@ export default function App() {
                   </p>
                 </div>
 
-                {/* Account List */}
-                <div className="space-y-2.5 pt-1">
-                  {/* Account 1: Ravi Kumar */}
-                  <button 
-                    type="button"
-                    onClick={() => handleGoogleSelect('ravi.kumar@gmail.com', 'Ravi Kumar')}
-                    className="w-full p-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-2xl flex items-center gap-3 transition-all text-left group"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-xs group-hover:scale-105 transition-transform">
-                      RK
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-white leading-tight">Ravi Kumar</p>
-                      <p className="text-[10px] text-slate-400 truncate">ravi.kumar@gmail.com</p>
-                    </div>
-                    <span className="text-[8px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-lg border border-indigo-500/20 font-bold shrink-0">
-                      {t('verifiedLabel')}
-                    </span>
-                  </button>
-
-                  {/* Account 2: Sanjana Nalluri */}
-                  <button 
-                    type="button"
-                    onClick={() => handleGoogleSelect('nallurisanjana1404@gmail.com', 'Sanjana Nalluri')}
-                    className="w-full p-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-2xl flex items-center gap-3 transition-all text-left group"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-pink-600 text-white flex items-center justify-center font-black text-xs group-hover:scale-105 transition-transform">
-                      SN
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-white leading-tight">Sanjana Nalluri</p>
-                      <p className="text-[10px] text-slate-400 truncate">nallurisanjana1404@gmail.com</p>
-                    </div>
-                    <span className="text-[8px] bg-pink-500/10 text-pink-400 px-2 py-0.5 rounded-lg border border-pink-500/20 font-bold shrink-0">
-                      {t('verifiedLabel')}
-                    </span>
-                  </button>
-                </div>
-
+                
                 {/* Custom Gmail Input */}
                 <div className="pt-2 border-t border-slate-800/60">
                   <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">
@@ -2201,11 +2163,11 @@ export default function App() {
                                   </div>
                                 </div>
 
-                                {doc.verified && doc.notes && (
-                                  <p className="text-[10px] text-emerald-300 italic bg-emerald-950/40 p-2 rounded-lg border border-emerald-900/30">
-                                    {doc.notes}
-                                  </p>
-                                )}
+                                {doc.verified && doc.verificationNotes && (
+  <p className="text-[10px] text-emerald-300 italic bg-emerald-950/40 p-2 rounded-lg border border-emerald-900/30">
+    {doc.verificationNotes}
+  </p>
+)}
 
                                 {/* If not verified, offer both AI check and Offline Submissions options */}
                                 {!doc.verified && (

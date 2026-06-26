@@ -689,9 +689,9 @@ app.post('/api/auth/signup', (req, res) => {
   }
 
   // Enforce valid Gmail validation
-  const isGmail = /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(profile.email);
-  if (!isGmail) {
-    return res.status(400).json({ error: "Only valid Gmail addresses are allowed (ending with @gmail.com)" });
+  const isValidEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(profile.email);
+  if (!isValidEmail) {
+    return res.status(400).json({ error: "Please enter a valid email address (e.g. name@yahoo.com or name@gmail.com)" });
   }
 
   // Enforce password pattern validation
